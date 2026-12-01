@@ -1,15 +1,16 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY ["server/Duo.slnx", "server/"]
-COPY ["server/Duo.Api/Duo.Api.csproj", "server/Duo.Api/"]
-COPY ["server/Duo.Domain/Duo.Domain.csproj", "server/Duo.Domain/"]
-COPY ["server/Duo.Domain.Tests/Duo.Domain.Tests.csproj", "server/Duo.Domain.Tests/"]
+COPY ["server/TugOfWar.slnx", "server/"]
+COPY ["server/TugOfWar.Api/TugOfWar.Api.csproj", "server/TugOfWar.Api/"]
+COPY ["server/TugOfWar.Domain/TugOfWar.Domain.csproj", "server/TugOfWar.Domain/"]
+COPY ["server/TugOfWar.Domain.Tests/TugOfWar.Domain.Tests.csproj", "server/TugOfWar.Domain.Tests/"]
+COPY ["server/TugOfWar.Api.Tests/TugOfWar.Api.Tests.csproj", "server/TugOfWar.Api.Tests/"]
 
-RUN dotnet restore "server/Duo.slnx"
+RUN dotnet restore "server/TugOfWar.slnx"
 
 COPY server/ server/
-WORKDIR /src/server/Duo.Api
+WORKDIR /src/server/TugOfWar.Api
 RUN dotnet publish -c Release -o /app/publish /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
@@ -25,4 +26,4 @@ ENV ASPNETCORE_ENVIRONMENT=Production
 
 EXPOSE 8080
 
-ENTRYPOINT ["dotnet", "Duo.Api.dll"]
+ENTRYPOINT ["dotnet", "TugOfWar.Api.dll"]

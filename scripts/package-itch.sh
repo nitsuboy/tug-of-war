@@ -20,11 +20,11 @@ rm -rf "$ROOT/artifacts/itch"
 mkdir -p "$ROOT/artifacts/itch"
 cp -r dist/. "$ROOT/artifacts/itch/"
 
-rm -f "$ROOT/artifacts/duo-web.zip"
+rm -f "$ROOT/artifacts/tug-of-war-web.zip"
 (
 	cd "$ROOT/artifacts/itch"
-	zip -qr "$ROOT/artifacts/duo-web.zip" .
+	zip -qr "$ROOT/artifacts/tug-of-war-web.zip" .
 )
 
-echo "Created artifacts/duo-web.zip ($(du -h "$ROOT/artifacts/duo-web.zip" | cut -f1))"
+echo "Created artifacts/tug-of-war-web.zip ($(du -h "$ROOT/artifacts/tug-of-war-web.zip" | cut -f1))"
 echo "Upload it as an HTML game on itch.io. index.html is at the archive root."

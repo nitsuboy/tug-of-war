@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Visual smoke test: drives two headless browsers through the real UI and
- * writes screenshots to /tmp/opencode/duo-ui.
+ * writes screenshots to /tmp/opencode/tug-of-war-ui.
  *
  *   cd web && npm run ui-shot
  */
@@ -9,7 +9,7 @@ import { mkdirSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 
 const URL = process.env.UI_URL ?? 'http://localhost:5173';
-const OUT = process.env.UI_OUT ?? '/tmp/opencode/duo-ui';
+const OUT = process.env.UI_OUT ?? '/tmp/opencode/tug-of-war-ui';
 const CHROME = process.env.CHROME_PATH ?? '/usr/bin/chromium';
 
 mkdirSync(OUT, { recursive: true });

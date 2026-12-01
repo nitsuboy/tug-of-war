@@ -1,7 +1,7 @@
-# Dragon Duel — Caddy reverse proxy
+# Tug of War — Caddy reverse proxy
 #
 # Usage:
-#   export DUO_DOMAIN=203-0-113-7.sslip.io
+#   export TUG_OF_WAR_DOMAIN=203-0-113-7.sslip.io
 #   sudo cp deploy/Caddyfile /etc/caddy/Caddyfile
 #   sudo systemctl reload caddy
 #
@@ -10,7 +10,7 @@
 # Kestrel on loopback. It also sets X-Forwarded-For / X-Forwarded-Proto, which
 # the API trusts for real client IPs and rate limiting.
 
-{$DUO_DOMAIN} {
+{$TUG_OF_WAR_DOMAIN} {
 	encode zstd gzip
 
 	reverse_proxy 127.0.0.1:5000
@@ -23,7 +23,7 @@
 	}
 
 	log {
-		output file /var/log/caddy/duo-access.log {
+		output file /var/log/caddy/tug-of-war-access.log {
 			roll_size 20mb
 			roll_keep 5
 		}

@@ -1,22 +1,41 @@
 import type { Identity } from '../game/types';
 
-const STORAGE_KEY = 'dragon-duel.identity.v1';
+const STORAGE_KEY = 'tug-of-war.identity.v1';
+const LEGACY_STORAGE_KEYS = ['dragon-duel.identity.v1'];
+
+function parseIdentity(raw: string | null): Identity | null {
+  if (!raw) {
+    return null;
+  }
+
+  const parsed = JSON.parse(raw) as Partial<Identity>;
+  if (
+    typeof parsed.playerId === 'string' &&
+    typeof parsed.sessionToken === 'string' &&
+    parsed.playerId.length >= 8 &&
+    parsed.sessionToken.length >= 16
+  ) {
+    return { playerId: parsed.playerId, sessionToken: parsed.sessionToken };
+  }
+
+  return null;
+}
 
 export function loadIdentity(): Identity | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return null;
+    const stored = parseIdentity(localStorage.getItem(STORAGE_KEY));
+    if (stored) {
+      return stored;
     }
 
-    const parsed = JSON.parse(raw) as Partial<Identity>;
-    if (
-      typeof parsed.playerId === 'string' &&
-      typeof parsed.sessionToken === 'string' &&
-      parsed.playerId.length >= 8 &&
-      parsed.sessionToken.length >= 16
-    ) {
-      return { playerId: parsed.playerId, sessionToken: parsed.sessionToken };
+    // Keep guests and signed-in players from the old name signed in.
+    for (const key of LEGACY_STORAGE_KEYS) {
+      const legacy = parseIdentity(localStorage.getItem(key));
+      if (legacy) {
+        saveIdentity(legacy);
+        localStorage.removeItem(key);
+        return legacy;
+      }
     }
   } catch {
     // Corrupt or unavailable storage: start a fresh identity.
