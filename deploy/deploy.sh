@@ -3,6 +3,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# The game framework lives in the gamekit submodule.
+git -C "$ROOT" submodule update --init --recursive
+
 cd "$ROOT/server"
 
 echo "==> Building and starting Docker container..."

@@ -2,8 +2,8 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY ["server/TugOfWar.slnx", "server/"]
-COPY ["server/GameKit.Domain/GameKit.Domain.csproj", "server/GameKit.Domain/"]
-COPY ["server/GameKit.Server/GameKit.Server.csproj", "server/GameKit.Server/"]
+COPY ["web/vendor/gamekit/server/GameKit.Domain/GameKit.Domain.csproj", "web/vendor/gamekit/server/GameKit.Domain/"]
+COPY ["web/vendor/gamekit/server/GameKit.Server/GameKit.Server.csproj", "web/vendor/gamekit/server/GameKit.Server/"]
 COPY ["server/TugOfWar.Server/TugOfWar.Server.csproj", "server/TugOfWar.Server/"]
 COPY ["server/TugOfWar.Api/TugOfWar.Api.csproj", "server/TugOfWar.Api/"]
 COPY ["server/TugOfWar.Domain/TugOfWar.Domain.csproj", "server/TugOfWar.Domain/"]
@@ -13,6 +13,7 @@ COPY ["server/TugOfWar.Api.Tests/TugOfWar.Api.Tests.csproj", "server/TugOfWar.Ap
 RUN dotnet restore "server/TugOfWar.slnx"
 
 COPY server/ server/
+COPY web/vendor/gamekit/ web/vendor/gamekit/
 WORKDIR /src/server/TugOfWar.Api
 RUN dotnet publish -c Release -o /app/publish /p:UseAppHost=false
 

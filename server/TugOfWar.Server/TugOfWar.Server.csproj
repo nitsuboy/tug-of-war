@@ -5,8 +5,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GameKit.Domain\GameKit.Domain.csproj" />
-    <ProjectReference Include="..\GameKit.Server\GameKit.Server.csproj" />
+    <ProjectReference Include="..\..\web\vendor\gamekit\server\GameKit.Domain\GameKit.Domain.csproj" />
+    <ProjectReference Include="..\..\web\vendor\gamekit\server\GameKit.Server\GameKit.Server.csproj" />
     <ProjectReference Include="..\TugOfWar.Domain\TugOfWar.Domain.csproj" />
   </ItemGroup>
 

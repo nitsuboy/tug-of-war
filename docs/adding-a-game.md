@@ -1,8 +1,12 @@
 # Adding a game to GameKit
 
-GameKit is the reusable half of this repository. One deployment runs **one**
-game; the framework owns everything that is the same between turn-based games,
-and the game module owns only its rules and its views.
+GameKit is the reusable half of the game: one deployment runs **one** game; the
+framework owns everything that is the same between turn-based games, and the
+game module owns only its rules and its views.
+
+GameKit lives in [nitsuboy/gamekit](https://github.com/nitsuboy/gamekit). In
+this repo it is checked out as the `web/vendor/gamekit` submodule, so the
+framework paths in this guide are relative to that submodule.
 
 This guide uses `TugOfWar` as the reference implementation. The pieces map 1:1,
 so a second game is mostly a copy of the shape with different rules.

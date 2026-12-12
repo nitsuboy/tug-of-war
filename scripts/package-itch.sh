@@ -5,6 +5,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# The game framework lives in the gamekit submodule.
+git -C "$ROOT" submodule update --init --recursive
+
 if [[ -z "${VITE_HUB_URL:-}" ]]; then
 	echo "VITE_HUB_URL is required, e.g. https://203-0-113-7.sslip.io/hub" >&2
 	exit 1

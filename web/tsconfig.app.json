@@ -19,7 +19,7 @@
 
     /* Source layout: framework vs. the deployed game module. */
     "paths": {
-      "@kit/*": ["./src/kit/*"],
+      "@kit/*": ["./vendor/gamekit/web/src/kit/*"],
       "@game/*": ["./src/games/tug-of-war/*"],
       "@shared/*": ["../shared/*"]
     },

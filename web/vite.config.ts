@@ -9,9 +9,9 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      // Source-folder split: the framework lives in src/kit, the deployed game
-      // in src/games/<game>. Point @game elsewhere to ship a different game.
-      '@kit/': fileURLToPath(new URL('./src/kit/', import.meta.url)),
+      // The framework is the gamekit submodule; the deployed game lives in
+      // src/games/<game>. Point @game elsewhere to ship a different game.
+      '@kit/': fileURLToPath(new URL('./vendor/gamekit/web/src/kit/', import.meta.url)),
       '@game/': fileURLToPath(new URL('./src/games/tug-of-war/', import.meta.url)),
       '@shared/': fileURLToPath(new URL('../shared/', import.meta.url)),
     },

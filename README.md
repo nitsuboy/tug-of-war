@@ -78,8 +78,10 @@ over a SignalR connection.
 
 ## One framework, one game
 
-This repo is also the reference implementation of **GameKit**, the reusable
-turn-based game framework the client and server are built on. Rooms, matchmaking,
+This repo is the reference implementation of **GameKit**, the reusable
+turn-based game framework the client and server are built on. GameKit lives in
+its own repository ([nitsuboy/gamekit](https://github.com/nitsuboy/gamekit)) and
+is checked out here as the `web/vendor/gamekit` submodule. Rooms, matchmaking,
 accounts, Elo, reconnects, the SignalR transport and the React shell are shared;
 the game supplies only its rules and views.
 
@@ -97,15 +99,13 @@ See [`docs/adding-a-game.md`](docs/adding-a-game.md) to build another game.
 
 ```
 server/
-  GameKit.Domain/         Engine contract, seats, Elo — no I/O
-  GameKit.Server/         Rooms, matchmaking, accounts, auth, base hub, EF Core
   TugOfWar.Domain/        Pure rules: cards, rounds, match engine, bot AI
   TugOfWar.Server/        Rules adapter, per-seat DTOs, Tug of War hub
   TugOfWar.Api/           Deployment host: DI, config, migrations, one game
   TugOfWar.Domain.Tests/  Rules and engine unit tests
   TugOfWar.Api.Tests/     Account, auth, throttle, and room tests
 web/
-  src/kit/                Reusable React framework: connection, i18n, account UI
+  vendor/gamekit/         GameKit submodule: server framework + React kit
   src/games/tug-of-war/   Tug of War table, components, strings, game hook
   src/App.tsx, main.tsx   Composition root (one game per deployment)
   scripts/                Smoke test and UI screenshot helpers
@@ -119,6 +119,14 @@ docs/                     Framework and adding-a-game guides
 ## Run it locally
 
 **Prerequisites:** .NET 10 SDK, Node.js 20+.
+
+Clone with submodules so the framework is present:
+
+```bash
+git clone --recurse-submodules git@github.com:nitsuboy/tug-of-war.git
+# already cloned? run:
+git submodule update --init --recursive
+```
 
 ```bash
 # Terminal 1 — game server (http://localhost:5000)

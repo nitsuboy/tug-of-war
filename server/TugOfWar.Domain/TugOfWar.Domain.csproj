@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\GameKit.Domain\GameKit.Domain.csproj" />
+    <ProjectReference Include="..\..\web\vendor\gamekit\server\GameKit.Domain\GameKit.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
