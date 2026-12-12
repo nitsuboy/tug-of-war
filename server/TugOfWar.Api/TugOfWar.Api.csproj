@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
-    <ProjectReference Include="..\TugOfWar.Domain\TugOfWar.Domain.csproj" />
+    <ProjectReference Include="..\TugOfWar.Server\TugOfWar.Server.csproj" />
   </ItemGroup>
 
   <ItemGroup>

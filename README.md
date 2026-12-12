@@ -65,30 +65,55 @@ Spend it to survive a read, or hold it to bait one.
 | ------- | --------------------------------------------------------------- |
 | Client  | React 19, TypeScript, Vite, SignalR client                       |
 | Server  | ASP.NET Core 10, SignalR hub, rate limiting, forwarded headers   |
-| Rules   | Pure C# domain engine (`TugOfWar.Domain`) with no clocks or I/O  |
+| Framework | `GameKit.Domain` + `GameKit.Server`: engine contract, rooms, accounts, Elo, SignalR |
+| Rules   | Pure C# game rules (`TugOfWar.Domain`) with no clocks or I/O     |
 | Storage | SQLite via EF Core — accounts, ratings, match history            |
 | Infra   | Docker Compose, Caddy TLS reverse proxy, GitHub Pages, itch.io   |
 
 The domain layer is deliberately boring: a pure, deterministic rules engine
-that can be tested without a server, a clock, or a database. The API layer
-handles rooms, reconnects, timers, and per-player views. The client is a thin,
-optimistic shell over a SignalR connection.
+that can be tested without a server, a clock, or a database. `GameKit.Server`
+handles rooms, reconnects, timers, matchmaking, accounts and per-player views;
+the game module plugs its rules into that. The client is a thin, optimistic shell
+over a SignalR connection.
+
+## One framework, one game
+
+This repo is also the reference implementation of **GameKit**, the reusable
+turn-based game framework the client and server are built on. Rooms, matchmaking,
+accounts, Elo, reconnects, the SignalR transport and the React shell are shared;
+the game supplies only its rules and views.
+
+- `GameKit.Domain` defines the `IGameEngine` contract for both simultaneous
+  (both seats act each round) and alternating (one seat at a time) games.
+- `GameKit.Server` owns rooms, clocks, bots, matchmaking, accounts and the base
+  SignalR hub.
+- A game module (`TugOfWar.Domain` + `TugOfWar.Server`) supplies rules, wire
+  DTOs and the game's hub method.
+- `TugOfWar.Api` is the composition root that picks the one deployed game.
+
+See [`docs/adding-a-game.md`](docs/adding-a-game.md) to build another game.
 
 ## Project layout
 
 ```
 server/
-  TugOfWar.Domain/        Pure rules: cards, rounds, match engine, Elo, bot AI
-  TugOfWar.Api/           SignalR hub, rooms, accounts, auth, persistence
+  GameKit.Domain/         Engine contract, seats, Elo — no I/O
+  GameKit.Server/         Rooms, matchmaking, accounts, auth, base hub, EF Core
+  TugOfWar.Domain/        Pure rules: cards, rounds, match engine, bot AI
+  TugOfWar.Server/        Rules adapter, per-seat DTOs, Tug of War hub
+  TugOfWar.Api/           Deployment host: DI, config, migrations, one game
   TugOfWar.Domain.Tests/  Rules and engine unit tests
-  TugOfWar.Api.Tests/     Account, auth, throttle, and bot-room tests
+  TugOfWar.Api.Tests/     Account, auth, throttle, and room tests
 web/
-  src/                    React client: lobby, table, result, i18n
+  src/kit/                Reusable React framework: connection, i18n, account UI
+  src/games/tug-of-war/   Tug of War table, components, strings, game hook
+  src/App.tsx, main.tsx   Composition root (one game per deployment)
   scripts/                Smoke test and UI screenshot helpers
 shared/
   rules-matrix.json       The full card-vs-card truth table
 deploy/                   Caddy, systemd unit, deploy script
 scripts/                  itch.io packaging
+docs/                     Framework and adding-a-game guides
 ```
 
 ## Run it locally
@@ -115,10 +140,10 @@ VITE_HUB_URL=https://your-host.example/hub npm run build
 ### Tests and checks
 
 ```bash
-dotnet test server/TugOfWar.slnx     # rules, engine, accounts, auth
+dotnet test server/TugOfWar.slnx     # rules, rooms, accounts, auth
 cd web && npm run lint          # oxlint
 cd web && npm run build         # type-check + production build
-cd web && npm run smoke         # end-to-end test (server running with Guard__TurnSeconds=2)
+cd web && npm run smoke         # end-to-end test (server: Guard__TurnSeconds=2 Guard__MaxMessagesPerSecond=1000)
 ```
 
 ## Deploy

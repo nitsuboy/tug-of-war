@@ -66,25 +66,25 @@ public sealed class MatchState
 
     public CardValue? PendingB { get; internal set; }
 
-    public Player? Winner { get; internal set; }
+    public Seat? Winner { get; internal set; }
 
     public bool IsOver => Winner is not null;
 
-    public IReadOnlyList<CardValue> Hand(Player player) => player == Player.A ? _handA : _handB;
+    public IReadOnlyList<CardValue> Hand(Seat player) => player == Seat.A ? _handA : _handB;
 
-    public IReadOnlyList<CardValue> Discard(Player player) => player == Player.A ? _discardA : _discardB;
+    public IReadOnlyList<CardValue> Discard(Seat player) => player == Seat.A ? _discardA : _discardB;
 
-    public int HandCount(Player player) => Hand(player).Count;
+    public int HandCount(Seat player) => Hand(player).Count;
 
-    public int Captures(Player player) => player == Player.A ? CapturesA : CapturesB;
+    public int Captures(Seat player) => player == Seat.A ? CapturesA : CapturesB;
 
-    public bool HasPicked(Player player) => Pending(player) is not null;
+    public bool HasPicked(Seat player) => Pending(player) is not null;
 
-    internal CardValue? Pending(Player player) => player == Player.A ? PendingA : PendingB;
+    internal CardValue? Pending(Seat player) => player == Seat.A ? PendingA : PendingB;
 
-    internal void SetPending(Player player, CardValue? card)
+    internal void SetPending(Seat player, CardValue? card)
     {
-        if (player == Player.A)
+        if (player == Seat.A)
         {
             PendingA = card;
         }
@@ -100,13 +100,13 @@ public sealed class MatchState
         PendingB = null;
     }
 
-    internal List<CardValue> HandList(Player player) => player == Player.A ? _handA : _handB;
+    internal List<CardValue> HandList(Seat player) => player == Seat.A ? _handA : _handB;
 
-    internal List<CardValue> DiscardList(Player player) => player == Player.A ? _discardA : _discardB;
+    internal List<CardValue> DiscardList(Seat player) => player == Seat.A ? _discardA : _discardB;
 
-    internal void AddCaptures(Player player, int amount)
+    internal void AddCaptures(Seat player, int amount)
     {
-        if (player == Player.A)
+        if (player == Seat.A)
         {
             CapturesA += amount;
         }

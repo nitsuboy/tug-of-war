@@ -1,8 +1,10 @@
 using System.Threading.RateLimiting;
-using TugOfWar.Api;
-using TugOfWar.Api.Accounts;
-using TugOfWar.Api.Data;
-using TugOfWar.Api.Rooms;
+using GameKit.Domain;
+using GameKit.Server;
+using GameKit.Server.Accounts;
+using GameKit.Server.Data;
+using GameKit.Server.Rooms;
+using TugOfWar.Server;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -14,22 +16,24 @@ builder.Services.Configure<AuthOptions>(builder.Configuration.GetSection("Auth")
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<ConnectionGuard>();
 builder.Services.AddSingleton<IdentityStore>();
-builder.Services.AddSingleton<RoomService>();
+builder.Services.AddSingleton<IGameModule, TugOfWarModule>();
+builder.Services.AddSingleton<RoomService<TugOfWarHub>>();
 builder.Services.AddSingleton<AuthThrottle>();
 builder.Services.AddSingleton(sp => new PasswordHasher(
     sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<AuthOptions>>().Value.PasswordIterations));
 builder.Services.AddSingleton<AccountService>();
-builder.Services.AddHostedService<RoomSweeper>();
+builder.Services.AddHostedService<RoomSweeper<TugOfWarHub>>();
 
 var dataDirectory = builder.Configuration["Storage:DataDirectory"] ?? "data";
 Directory.CreateDirectory(dataDirectory);
 
-var connectionString = builder.Configuration.GetConnectionString("TugOfWar")
+var connectionString = builder.Configuration.GetConnectionString("GameKit")
+    ?? builder.Configuration.GetConnectionString("TugOfWar")
     ?? $"Data Source={Path.Combine(dataDirectory, "tug-of-war.db")};Default Timeout=5";
 
 EnsureSqliteDirectory(connectionString);
 
-builder.Services.AddDbContextFactory<TugOfWarDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddDbContextFactory<GameKitDbContext>(options => options.UseSqlite(connectionString));
 
 builder.Services.AddSignalR(options =>
 {
@@ -75,7 +79,7 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<TugOfWarDbContext>>();
+    var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<GameKitDbContext>>();
     using var db = factory.CreateDbContext();
     db.Database.Migrate();
     // WAL persists in the database file; it keeps readers from blocking the
@@ -88,14 +92,14 @@ app.UseWebSockets();
 app.UseCors();
 app.UseRateLimiter();
 
-app.MapGet("/health", (RoomService rooms) => Results.Ok(new
+app.MapGet("/health", (RoomService<TugOfWarHub> rooms) => Results.Ok(new
 {
     status = "ok",
     rooms = rooms.RoomCount,
     utc = DateTimeOffset.UtcNow,
 }));
 
-app.MapHub<GameHub>("/hub").RequireRateLimiting("http");
+app.MapHub<TugOfWarHub>("/hub").RequireRateLimiting("http");
 
 app.Run();
 

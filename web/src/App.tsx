@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Lobby } from './components/Lobby';
-import { ResultScreen } from './components/ResultScreen';
-import { RoundOverlay } from './components/RoundOverlay';
-import { Table } from './components/Table';
-import { WaitingRoom } from './components/WaitingRoom';
-import { BootScreen, ConnectionBanner, ErrorToast } from './components/Status';
-import { useGame } from './net/useGame';
-import { useI18n } from './i18n';
+import { BootScreen, ConnectionBanner, ErrorToast } from '@kit/components/Status';
+import { Lobby } from '@game/components/Lobby';
+import { ResultScreen } from '@game/components/ResultScreen';
+import { RoundOverlay } from '@game/components/RoundOverlay';
+import { Table } from '@game/components/Table';
+import { WaitingRoom } from '@game/components/WaitingRoom';
+import { useGameI18n } from '@game/i18n';
+import { tugOfWarModule } from '@game/index';
+import { useTugOfWarGame } from '@game/useTugOfWarGame';
 
 export default function App() {
-  const { t } = useI18n();
-  const { state, actions } = useGame();
+  const { t } = useGameI18n();
+  const { state, actions } = useTugOfWarGame();
   const [pendingPick, setPendingPick] = useState<number | null>(null);
   const room = state.room;
 
@@ -33,7 +34,11 @@ export default function App() {
     return (
       <div className="app-shell">
         <div className="ambient" aria-hidden="true" />
-        <BootScreen status={state.status} onRetry={() => window.location.reload()} />
+        <BootScreen
+          title={tugOfWarModule.title}
+          status={state.status}
+          onRetry={() => window.location.reload()}
+        />
       </div>
     );
   }

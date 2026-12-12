@@ -1,6 +1,9 @@
 <Solution>
+  <Project Path="GameKit.Domain/GameKit.Domain.csproj" />
+  <Project Path="GameKit.Server/GameKit.Server.csproj" />
   <Project Path="TugOfWar.Api/TugOfWar.Api.csproj" />
   <Project Path="TugOfWar.Api.Tests/TugOfWar.Api.Tests.csproj" />
   <Project Path="TugOfWar.Domain.Tests/TugOfWar.Domain.Tests.csproj" />
   <Project Path="TugOfWar.Domain/TugOfWar.Domain.csproj" />
+  <Project Path="TugOfWar.Server/TugOfWar.Server.csproj" />
 </Solution>

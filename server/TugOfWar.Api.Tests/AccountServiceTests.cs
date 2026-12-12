@@ -1,5 +1,5 @@
-using TugOfWar.Api.Accounts;
-using TugOfWar.Api.Data;
+using GameKit.Server.Accounts;
+using GameKit.Server.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace TugOfWar.Api.Tests;

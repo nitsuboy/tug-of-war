@@ -1,5 +1,5 @@
-using TugOfWar.Api.Accounts;
-using TugOfWar.Api.Data;
+using GameKit.Server.Accounts;
+using GameKit.Server.Data;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -11,15 +11,15 @@ namespace TugOfWar.Api.Tests;
 /// One throwaway SQLite file per test, migrated with the real migration so the
 /// schema is exercised end to end.
 /// </summary>
-internal sealed class TestDatabase : IDbContextFactory<TugOfWarDbContext>, IDisposable
+internal sealed class TestDatabase : IDbContextFactory<GameKitDbContext>, IDisposable
 {
     private readonly string _path;
-    private readonly DbContextOptions<TugOfWarDbContext> _options;
+    private readonly DbContextOptions<GameKitDbContext> _options;
 
     private TestDatabase(string path)
     {
         _path = path;
-        _options = new DbContextOptionsBuilder<TugOfWarDbContext>()
+        _options = new DbContextOptionsBuilder<GameKitDbContext>()
             .UseSqlite($"Data Source={path};Default Timeout=5")
             .Options;
     }
@@ -35,9 +35,9 @@ internal sealed class TestDatabase : IDbContextFactory<TugOfWarDbContext>, IDisp
         return database;
     }
 
-    public TugOfWarDbContext CreateDbContext() => new(_options);
+    public GameKitDbContext CreateDbContext() => new(_options);
 
-    public Task<TugOfWarDbContext> CreateDbContextAsync(CancellationToken cancellationToken = default) =>
+    public Task<GameKitDbContext> CreateDbContextAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult(CreateDbContext());
 
     public AccountService CreateAccountService(

@@ -2,6 +2,9 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY ["server/TugOfWar.slnx", "server/"]
+COPY ["server/GameKit.Domain/GameKit.Domain.csproj", "server/GameKit.Domain/"]
+COPY ["server/GameKit.Server/GameKit.Server.csproj", "server/GameKit.Server/"]
+COPY ["server/TugOfWar.Server/TugOfWar.Server.csproj", "server/TugOfWar.Server/"]
 COPY ["server/TugOfWar.Api/TugOfWar.Api.csproj", "server/TugOfWar.Api/"]
 COPY ["server/TugOfWar.Domain/TugOfWar.Domain.csproj", "server/TugOfWar.Domain/"]
 COPY ["server/TugOfWar.Domain.Tests/TugOfWar.Domain.Tests.csproj", "server/TugOfWar.Domain.Tests/"]

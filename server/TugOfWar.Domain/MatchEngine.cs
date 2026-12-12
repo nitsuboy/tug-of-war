@@ -16,14 +16,14 @@ public sealed class MatchEngine
     public static MatchEngine NewMatch(int targetCaptures = 4) =>
         new(new MatchState(targetCaptures));
 
-    public bool CanResolve => State.HasPicked(Player.A) && State.HasPicked(Player.B);
+    public bool CanResolve => State.HasPicked(Seat.A) && State.HasPicked(Seat.B);
 
     /// <summary>
     /// Records a pick. The index refers to the player's current hand, which is
     /// how the protocol disambiguates the two sixes. Returns false when the pick
     /// is invalid or the player already picked this round.
     /// </summary>
-    public bool TrySubmitPick(Player player, int handIndex)
+    public bool TrySubmitPick(Seat player, int handIndex)
     {
         if (State.IsOver || State.HasPicked(player))
         {
@@ -53,9 +53,9 @@ public sealed class MatchEngine
         var outcome = RoundResolver.Resolve(cardA, cardB);
         var winner = outcome switch
         {
-            RoundOutcome.PlayerAWins => Player.A,
-            RoundOutcome.PlayerBWins => Player.B,
-            _ => (Player?)null,
+            RoundOutcome.PlayerAWins => Seat.A,
+            RoundOutcome.PlayerBWins => Seat.B,
+            _ => (Seat?)null,
         };
 
         var captured = ApplyRoundWinner(winner);
@@ -68,7 +68,7 @@ public sealed class MatchEngine
     /// The timed-out player loses the round. No card is revealed or consumed:
     /// the opponent simply gets the track movement / capture.
     /// </summary>
-    public RoundResult ApplyTimeout(Player timedOutPlayer)
+    public RoundResult ApplyTimeout(Seat timedOutPlayer)
     {
         if (State.IsOver)
         {
@@ -79,7 +79,7 @@ public sealed class MatchEngine
         var captured = ApplyRoundWinner(winner);
         State.ClearPending();
 
-        var outcome = winner == Player.A ? RoundOutcome.PlayerAWins : RoundOutcome.PlayerBWins;
+        var outcome = winner == Seat.A ? RoundOutcome.PlayerAWins : RoundOutcome.PlayerBWins;
         return BuildResult(RoundEndReason.Timeout, null, null, outcome, winner, captured);
     }
 
@@ -99,14 +99,14 @@ public sealed class MatchEngine
     }
 
     /// <summary>Moves the knot or captures, then checks the win condition.</summary>
-    private bool ApplyRoundWinner(Player? winner)
+    private bool ApplyRoundWinner(Seat? winner)
     {
         if (winner is null)
         {
             return false;
         }
 
-        var side = winner == Player.A ? MatchState.TrackASide : MatchState.TrackBSide;
+        var side = winner == Seat.A ? MatchState.TrackASide : MatchState.TrackBSide;
         var captured = State.Track == side;
 
         if (captured)
@@ -129,20 +129,20 @@ public sealed class MatchEngine
 
     private void ConsumeCards(CardValue cardA, CardValue cardB)
     {
-        State.HandList(Player.A).Remove(cardA);
-        State.DiscardList(Player.A).Add(cardA);
+        State.HandList(Seat.A).Remove(cardA);
+        State.DiscardList(Seat.A).Add(cardA);
 
-        State.HandList(Player.B).Remove(cardB);
-        State.DiscardList(Player.B).Add(cardB);
+        State.HandList(Seat.B).Remove(cardB);
+        State.DiscardList(Seat.B).Add(cardB);
 
         State.ClearPending();
 
-        RecycleIfEmpty(Player.A);
-        RecycleIfEmpty(Player.B);
+        RecycleIfEmpty(Seat.A);
+        RecycleIfEmpty(Seat.B);
     }
 
     /// <summary>When a hand runs out, the whole discard pile comes back.</summary>
-    private void RecycleIfEmpty(Player player)
+    private void RecycleIfEmpty(Seat player)
     {
         var hand = State.HandList(player);
         if (hand.Count > 0)
@@ -160,7 +160,7 @@ public sealed class MatchEngine
         CardValue? cardA,
         CardValue? cardB,
         RoundOutcome outcome,
-        Player? roundWinner,
+        Seat? roundWinner,
         bool captured) => new()
     {
         Reason = reason,

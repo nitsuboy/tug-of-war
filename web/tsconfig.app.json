@@ -17,6 +17,13 @@
     "jsx": "react-jsx",
     "resolveJsonModule": true,
 
+    /* Source layout: framework vs. the deployed game module. */
+    "paths": {
+      "@kit/*": ["./src/kit/*"],
+      "@game/*": ["./src/games/tug-of-war/*"],
+      "@shared/*": ["../shared/*"]
+    },
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,

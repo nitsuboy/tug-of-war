@@ -15,7 +15,7 @@ public sealed record RoundResult
     public required RoundOutcome Outcome { get; init; }
 
     /// <summary>Null when the round was a draw.</summary>
-    public Player? RoundWinner { get; init; }
+    public Seat? RoundWinner { get; init; }
 
     public bool Captured { get; init; }
 
@@ -25,5 +25,5 @@ public sealed record RoundResult
 
     public required int CapturesB { get; init; }
 
-    public Player? MatchWinner { get; init; }
+    public Seat? MatchWinner { get; init; }
 }

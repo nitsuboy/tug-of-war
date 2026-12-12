@@ -6,8 +6,8 @@ public class MatchEngineTests
 {
     private static RoundResult Play(MatchEngine engine, int aIndex, int bIndex)
     {
-        Assert.True(engine.TrySubmitPick(Player.A, aIndex));
-        Assert.True(engine.TrySubmitPick(Player.B, bIndex));
+        Assert.True(engine.TrySubmitPick(Seat.A, aIndex));
+        Assert.True(engine.TrySubmitPick(Seat.B, bIndex));
         var result = engine.TryResolveRound();
         Assert.NotNull(result);
         return result!;
@@ -23,10 +23,10 @@ public class MatchEngineTests
         Assert.Equal(0, state.CapturesA);
         Assert.Equal(0, state.CapturesB);
         Assert.False(state.IsOver);
-        Assert.Equal(9, state.HandCount(Player.A));
-        Assert.Equal(9, state.HandCount(Player.B));
-        Assert.Empty(state.Discard(Player.A));
-        Assert.Empty(state.Discard(Player.B));
+        Assert.Equal(9, state.HandCount(Seat.A));
+        Assert.Equal(9, state.HandCount(Seat.B));
+        Assert.Empty(state.Discard(Seat.A));
+        Assert.Empty(state.Discard(Seat.B));
         Assert.Equal(4, state.TargetCaptures);
     }
 
@@ -35,10 +35,10 @@ public class MatchEngineTests
     {
         var engine = MatchEngine.NewMatch();
 
-        Assert.False(engine.TrySubmitPick(Player.A, -1));
-        Assert.False(engine.TrySubmitPick(Player.A, 9));
-        Assert.True(engine.TrySubmitPick(Player.A, 0));
-        Assert.False(engine.TrySubmitPick(Player.A, 1));
+        Assert.False(engine.TrySubmitPick(Seat.A, -1));
+        Assert.False(engine.TrySubmitPick(Seat.A, 9));
+        Assert.True(engine.TrySubmitPick(Seat.A, 0));
+        Assert.False(engine.TrySubmitPick(Seat.A, 1));
         Assert.Null(engine.TryResolveRound());
     }
 
@@ -47,7 +47,7 @@ public class MatchEngineTests
     {
         var engine = MatchEngine.NewMatch();
 
-        Assert.True(engine.TrySubmitPick(Player.A, 0));
+        Assert.True(engine.TrySubmitPick(Seat.A, 0));
         Assert.Equal(CardValue.X, engine.State.PendingA);
     }
 
@@ -63,9 +63,9 @@ public class MatchEngineTests
         Assert.Null(result.RoundWinner);
         Assert.Equal(0, result.Track);
         Assert.False(result.Captured);
-        Assert.Equal(8, engine.State.HandCount(Player.A));
-        Assert.Equal(8, engine.State.HandCount(Player.B));
-        Assert.Single(engine.State.Discard(Player.A));
+        Assert.Equal(8, engine.State.HandCount(Seat.A));
+        Assert.Equal(8, engine.State.HandCount(Seat.B));
+        Assert.Single(engine.State.Discard(Seat.A));
     }
 
     [Fact]
@@ -75,7 +75,7 @@ public class MatchEngineTests
         // A plays 6 (index 7), B plays 0 (index 1). 0 beats 6, so B wins.
         var result = Play(engine, 7, 1);
 
-        Assert.Equal(Player.B, result.RoundWinner);
+        Assert.Equal(Seat.B, result.RoundWinner);
         Assert.Equal(-1, result.Track);
         Assert.False(result.Captured);
     }
@@ -89,7 +89,7 @@ public class MatchEngineTests
             Enumerable.Repeat(CardValue.Six, MatchState.HandSize));
 
         var first = Play(engine, 0, 0);
-        Assert.Equal(Player.B, first.RoundWinner);
+        Assert.Equal(Seat.B, first.RoundWinner);
         Assert.Equal(-1, first.Track);
 
         var second = Play(engine, 0, 0);
@@ -126,10 +126,10 @@ public class MatchEngineTests
         }
 
         Assert.NotNull(last);
-        Assert.Equal(Player.A, last!.MatchWinner);
+        Assert.Equal(Seat.A, last!.MatchWinner);
         Assert.Equal(4, last.CapturesA);
         Assert.True(engine.State.IsOver);
-        Assert.False(engine.TrySubmitPick(Player.A, 0));
+        Assert.False(engine.TrySubmitPick(Seat.A, 0));
     }
 
     [Fact]
@@ -141,13 +141,13 @@ public class MatchEngineTests
         for (var i = 0; i < 9; i++)
         {
             Play(engine, 0, 0);
-            Assert.Equal(9, engine.State.HandCount(Player.A) + engine.State.Discard(Player.A).Count);
+            Assert.Equal(9, engine.State.HandCount(Seat.A) + engine.State.Discard(Seat.A).Count);
         }
 
-        Assert.Equal(9, engine.State.HandCount(Player.A));
-        Assert.Empty(engine.State.Discard(Player.A));
-        Assert.Equal(9, engine.State.HandCount(Player.B));
-        Assert.Empty(engine.State.Discard(Player.B));
+        Assert.Equal(9, engine.State.HandCount(Seat.A));
+        Assert.Empty(engine.State.Discard(Seat.A));
+        Assert.Equal(9, engine.State.HandCount(Seat.B));
+        Assert.Empty(engine.State.Discard(Seat.B));
     }
 
     [Fact]
@@ -155,16 +155,16 @@ public class MatchEngineTests
     {
         var engine = MatchEngine.NewMatch();
 
-        var result = engine.ApplyTimeout(Player.A);
+        var result = engine.ApplyTimeout(Seat.A);
 
         Assert.Equal(RoundEndReason.Timeout, result.Reason);
         Assert.Null(result.CardA);
         Assert.Null(result.CardB);
-        Assert.Equal(Player.B, result.RoundWinner);
+        Assert.Equal(Seat.B, result.RoundWinner);
         Assert.Equal(-1, result.Track);
-        Assert.Equal(9, engine.State.HandCount(Player.A));
-        Assert.Equal(9, engine.State.HandCount(Player.B));
-        Assert.Empty(engine.State.Discard(Player.A));
+        Assert.Equal(9, engine.State.HandCount(Seat.A));
+        Assert.Equal(9, engine.State.HandCount(Seat.B));
+        Assert.Empty(engine.State.Discard(Seat.A));
     }
 
     [Fact]
@@ -173,7 +173,7 @@ public class MatchEngineTests
         var engine = MatchEngine.NewMatch();
         Play(engine, 7, 1); // B wins -> B side
 
-        var result = engine.ApplyTimeout(Player.A);
+        var result = engine.ApplyTimeout(Seat.A);
 
         Assert.True(result.Captured);
         Assert.Equal(1, result.CapturesB);
@@ -184,15 +184,15 @@ public class MatchEngineTests
     public void Timeout_clears_pending_picks_without_discarding_them()
     {
         var engine = MatchEngine.NewMatch();
-        Assert.True(engine.TrySubmitPick(Player.A, 0));
-        Assert.True(engine.TrySubmitPick(Player.B, 1));
+        Assert.True(engine.TrySubmitPick(Seat.A, 0));
+        Assert.True(engine.TrySubmitPick(Seat.B, 1));
 
-        engine.ApplyTimeout(Player.A);
+        engine.ApplyTimeout(Seat.A);
 
         Assert.Null(engine.State.PendingA);
         Assert.Null(engine.State.PendingB);
-        Assert.Equal(9, engine.State.HandCount(Player.A));
-        Assert.Equal(9, engine.State.HandCount(Player.B));
+        Assert.Equal(9, engine.State.HandCount(Seat.A));
+        Assert.Equal(9, engine.State.HandCount(Seat.B));
     }
 
     [Fact]
@@ -207,9 +207,9 @@ public class MatchEngineTests
         Assert.Null(result.RoundWinner);
         Assert.False(result.Captured);
         Assert.Equal(0, result.Track);
-        Assert.Equal(9, engine.State.HandCount(Player.A));
-        Assert.Equal(9, engine.State.HandCount(Player.B));
-        Assert.Empty(engine.State.Discard(Player.A));
+        Assert.Equal(9, engine.State.HandCount(Seat.A));
+        Assert.Equal(9, engine.State.HandCount(Seat.B));
+        Assert.Empty(engine.State.Discard(Seat.A));
     }
 
     [Fact]
@@ -228,13 +228,13 @@ public class MatchEngineTests
                 RoundResult result;
                 if (random.NextDouble() < 0.1)
                 {
-                    var loser = random.Next(2) == 0 ? Player.A : Player.B;
+                    var loser = random.Next(2) == 0 ? Seat.A : Seat.B;
                     result = engine.ApplyTimeout(loser);
                 }
                 else
                 {
-                    var aIndex = random.Next(engine.State.HandCount(Player.A));
-                    var bIndex = random.Next(engine.State.HandCount(Player.B));
+                    var aIndex = random.Next(engine.State.HandCount(Seat.A));
+                    var bIndex = random.Next(engine.State.HandCount(Seat.B));
                     result = Play(engine, aIndex, bIndex);
                 }
 
@@ -249,7 +249,7 @@ public class MatchEngineTests
 
                 for (var seat = 0; seat < 2; seat++)
                 {
-                    var player = (Player)seat;
+                    var player = (Seat)seat;
                     Assert.Equal(
                         MatchState.HandSize,
                         engine.State.HandCount(player) + engine.State.Discard(player).Count);

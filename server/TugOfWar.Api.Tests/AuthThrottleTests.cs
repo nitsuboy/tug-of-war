@@ -1,4 +1,4 @@
-using TugOfWar.Api.Accounts;
+using GameKit.Server.Accounts;
 using Microsoft.Extensions.Options;
 
 namespace TugOfWar.Api.Tests;
