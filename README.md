@@ -81,9 +81,9 @@ over a SignalR connection.
 This repo is the reference implementation of **GameKit**, the reusable
 turn-based game framework the client and server are built on. GameKit lives in
 its own repository ([nitsuboy/gamekit](https://github.com/nitsuboy/gamekit)) and
-is checked out here as the `web/vendor/gamekit` submodule. Rooms, matchmaking,
-accounts, Elo, reconnects, the SignalR transport and the React shell are shared;
-the game supplies only its rules and views.
+is checked out here as the `gamekit` submodule at the repo root. Rooms,
+matchmaking, accounts, Elo, reconnects, the SignalR transport and the React
+shell are shared; the game supplies only its rules and views.
 
 - `GameKit.Domain` defines the `IGameEngine` contract for both simultaneous
   (both seats act each round) and alternating (one seat at a time) games.
@@ -104,8 +104,8 @@ server/
   TugOfWar.Api/           Deployment host: DI, config, migrations, one game
   TugOfWar.Domain.Tests/  Rules and engine unit tests
   TugOfWar.Api.Tests/     Account, auth, throttle, and room tests
+gamekit/                  GameKit submodule: server framework + React kit
 web/
-  vendor/gamekit/         GameKit submodule: server framework + React kit
   src/games/tug-of-war/   Tug of War table, components, strings, game hook
   src/App.tsx, main.tsx   Composition root (one game per deployment)
   scripts/                Smoke test and UI screenshot helpers

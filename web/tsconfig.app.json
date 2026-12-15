@@ -17,11 +17,18 @@
     "jsx": "react-jsx",
     "resolveJsonModule": true,
 
-    /* Source layout: framework vs. the deployed game module. */
+    /* Source layout: framework vs. the deployed game module. The kit lives
+       at the repo root, outside web/, so point its bare imports at this app's
+       copies. Vite does the same with resolve.alias. */
     "paths": {
-      "@kit/*": ["./vendor/gamekit/web/src/kit/*"],
+      "@kit/*": ["../gamekit/web/src/kit/*"],
       "@game/*": ["./src/games/tug-of-war/*"],
-      "@shared/*": ["../shared/*"]
+      "@shared/*": ["../shared/*"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./node_modules/@types/react-dom"],
+      "react-dom/*": ["./node_modules/@types/react-dom/*"],
+      "@microsoft/signalr": ["./node_modules/@microsoft/signalr"]
     },
 
     /* Linting */
@@ -30,5 +37,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src", "../gamekit/web/src/kit"]
 }
