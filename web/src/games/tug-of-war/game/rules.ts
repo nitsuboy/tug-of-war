@@ -22,3 +22,10 @@ export function resolveLocal(yours: string, theirs: string): LocalOutcome {
 export function isSpecial(card: string): boolean {
   return card === 'X' || card === '0' || card === '4';
 }
+
+const CARD_RANK = new Map<string, number>(CARD_SYMBOLS.map((card, index) => [card, index]));
+
+/** Display order used for hands: X, 0, 1, 2, 3, 4, 5, 6. */
+export function cardRank(card: CardSymbol): number {
+  return CARD_RANK.get(card) ?? CARD_SYMBOLS.length;
+}

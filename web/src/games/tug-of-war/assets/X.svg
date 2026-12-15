@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>X.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <polygon points="8.219,49.762 13.992,22.913 31.602,22.913 32.398,22.913 50.008,22.913 55.781,49.762 32.398,49.762 31.602,49.762" fill="#8a9a63" stroke="#8a9a63" stroke-width="8"/>
+    <line x1="10.383" y1="14.238" x2="53.617" y2="14.238" fill="none" stroke="#8a9a63" stroke-width="8"/>
+    <line x1="17" y1="33.683" x2="47" y2="33.683" fill="#322e22" stroke="#322e22" stroke-width="6"/>
+  </g>
+</svg>

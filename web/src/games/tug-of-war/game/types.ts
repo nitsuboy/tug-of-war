@@ -1,13 +1,15 @@
 // Tug of War's wire shapes. The framework types (accounts, join results,
 // match-over) live in the kit; these are only the table's own state.
 
+import type { CardSymbol } from './rules';
+
 export type Seat = 'A' | 'B';
 export type Phase = 'waiting' | 'choosing' | 'over';
 export type Outcome = 'win' | 'lose' | 'draw';
 
 export interface SeatView {
   seat: Seat;
-  hand: string[];
+  hand: CardSymbol[];
   picked: boolean;
   connected: boolean;
   captures: number;

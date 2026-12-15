@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>5.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M8.093 28.106 L28.177 28.106 L30.272 36.024 L42.204 36.024 L42.01 28.106 L59.868 28.106 C60.142 28.106 60.363 28.328 60.363 28.601 L60.363 37.655 L8.093 37.655 Z" fill="#ecd9a4" stroke="#ecd9a4" stroke-width="4"/>
+    <circle cx="17.008" cy="41.806" r="5.194" fill="#322e22" stroke="#ecd9a4" stroke-width="4"/>
+    <circle cx="51.584" cy="41.806" r="5.194" fill="#322e22" stroke="#ecd9a4" stroke-width="4"/>
+    <line x1="3.656" y1="29.61" x2="3.656" y2="19.223" fill="none" stroke="#ecd9a4" stroke-width="4"/>
+    <line x1="46.709" y1="28.106" x2="39.415" y2="15.109" fill="none" stroke="#ecd9a4" stroke-width="4"/>
+    <line x1="27.673" y1="27.178" x2="27.673" y2="21.21" fill="none" stroke="#ecd9a4" stroke-width="4"/>
+  </g>
+</svg>
