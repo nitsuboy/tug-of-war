@@ -1,3 +1,5 @@
+name: tug-of-war
+
 services:
   api:
     build:
@@ -9,9 +11,15 @@ services:
       - "127.0.0.1:5000:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - Storage__DataDirectory=/data
+    volumes:
+      - tug-of-war-data:/data
     networks:
       - tug-of-war-net
 
 networks:
   tug-of-war-net:
     driver: bridge
+
+volumes:
+  tug-of-war-data:
