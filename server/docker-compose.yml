@@ -6,20 +6,25 @@ services:
       context: ..
       dockerfile: server/Dockerfile
     container_name: tug-of-war-api
-    restart: unless-stopped
     ports:
       - "127.0.0.1:5000:8080"
     environment:
-      - ASPNETCORE_ENVIRONMENT=Production
-      - Storage__DataDirectory=/data
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Storage__DataDirectory: /data
+      Cors__Origins__0: https://${PAGES_HOST:-example.github.io}
+      Cors__Origins__1: https://${DOMAIN:-example.com}
+      Cors__Origins__2: http://localhost:5173
+      Logging__LogLevel__Microsoft.AspNetCore: Warning
     volumes:
-      - tug-of-war-data:/data
-    networks:
-      - tug-of-war-net
-
-networks:
-  tug-of-war-net:
-    driver: bridge
+      - tow-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 
 volumes:
-  tug-of-war-data:
+  tow-data:
