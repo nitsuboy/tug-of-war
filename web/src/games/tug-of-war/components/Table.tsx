@@ -1,7 +1,8 @@
 import { LanguageSwitcher } from '@kit/components/LanguageSwitcher';
 import { useCountdown } from '@kit/game/useCountdown';
+import { PlayCard } from './PlayCard';
 import { WarMark } from './WarMark';
-import { isSpecial } from '../game/rules';
+import { cardRank } from '../game/rules';
 import { useGameI18n } from '../i18n';
 import type { RoomState } from '../game/types';
 
@@ -83,6 +84,10 @@ export function Table({
       ? 'ready'
       : 'thinking';
 
+  const hand = room.you.hand
+    .map((card, index) => ({ card, index }))
+    .sort((a, b) => cardRank(a.card) - cardRank(b.card));
+
   return (
     <main className="table">
       <header className="table-top">
@@ -163,20 +168,16 @@ export function Table({
 
       <section className="hand-area">
         <div className="hand">
-          {room.you.hand.map((card, index) => {
+          {hand.map(({ card, index }) => {
             const selected = pendingPick === index;
             return (
-              <button
+              <PlayCard
                 key={`${card}-${index}`}
-                type="button"
-                data-card={card}
-                className={`card${isSpecial(card) ? ' special' : ''}${selected ? ' selected' : ''}`}
-                onClick={() => onPick(index)}
+                card={card}
+                selected={selected}
                 disabled={locked}
-                aria-label={t('table.cardAria', { card })}
-              >
-                <span className="card-value">{card}</span>
-              </button>
+                onPick={() => onPick(index)}
+              />
             );
           })}
         </div>

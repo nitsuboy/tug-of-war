@@ -151,6 +151,27 @@ public class MatchEngineTests
     }
 
     [Fact]
+    public void Recycled_hand_returns_in_canonical_order()
+    {
+        var engine = MatchEngine.NewMatch();
+        // Play every card in a shuffled order; matching picks keep every round a draw.
+        var order = new[]
+        {
+            CardValue.Four, CardValue.X, CardValue.Six, CardValue.Two, CardValue.Three,
+            CardValue.Zero, CardValue.Five, CardValue.One, CardValue.Six,
+        };
+        foreach (var card in order)
+        {
+            var index = engine.State.Hand(Seat.A).ToList().IndexOf(card);
+            Assert.True(index >= 0);
+            Play(engine, index, index);
+        }
+
+        Assert.Equal(MatchState.DefaultHand().ToArray(), engine.State.Hand(Seat.A).ToArray());
+        Assert.Equal(MatchState.DefaultHand().ToArray(), engine.State.Hand(Seat.B).ToArray());
+    }
+
+    [Fact]
     public void Timeout_gives_the_round_to_the_opponent_without_consuming_cards()
     {
         var engine = MatchEngine.NewMatch();

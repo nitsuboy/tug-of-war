@@ -151,7 +151,7 @@ public sealed class MatchEngine
         }
 
         var discard = State.DiscardList(player);
-        hand.AddRange(discard);
+        hand.AddRange(discard.OrderBy(card => (int)card));
         discard.Clear();
     }
 

@@ -1085,24 +1085,43 @@ p {
   pointer-events: none;
 }
 
-.card-value {
+.card-number {
+  position: absolute;
+  top: 5px;
+  left: 6px;
   font-family: "Impact", "Haettenschweiler", "Bahnschrift", "Arial Narrow", sans-serif;
-  font-size: clamp(1rem, 4.5vw, 2.1rem);
+  font-size: clamp(0.55rem, 1.8vw, 0.85rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--brass-soft);
   line-height: 1;
 }
 
-.card[data-card="X"] .card-value {
+.card-symbol {
+  display: grid;
+  place-items: center;
+  width: 58%;
+  color: var(--brass-soft);
+}
+
+.card-symbol svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card[data-card="X"] .card-number,
+.card[data-card="X"] .card-symbol {
   color: var(--olive);
 }
 
-.card[data-card="0"] .card-value {
+.card[data-card="0"] .card-number,
+.card[data-card="0"] .card-symbol {
   color: #8fb2c4;
 }
 
-.card[data-card="4"] .card-value {
+.card[data-card="4"] .card-number,
+.card[data-card="4"] .card-symbol {
   color: var(--signal);
 }
 
