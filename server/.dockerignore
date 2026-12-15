@@ -1,7 +1,17 @@
-*.user
-*.suo
+# Build context is the repo root (see server/docker-compose.yml).
+# The image is backend-only: the Dockerfile copies server/ and gamekit/.
+.git
+**/.git
+web/
+.github/
 artifacts/
-bin/
-obj/
-.vs/
-.dotnet/
+
+**/node_modules
+**/bin
+**/obj
+**/dist
+
+**/data/
+**/*.db
+**/*.db-shm
+**/*.db-wal

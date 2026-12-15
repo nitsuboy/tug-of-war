@@ -68,7 +68,7 @@ Spend it to survive a read, or hold it to bait one.
 | Framework | `GameKit.Domain` + `GameKit.Server`: engine contract, rooms, accounts, Elo, SignalR |
 | Rules   | Pure C# game rules (`TugOfWar.Domain`) with no clocks or I/O     |
 | Storage | SQLite via EF Core — accounts, ratings, match history            |
-| Infra   | Docker Compose, Caddy TLS reverse proxy, GitHub Pages, itch.io   |
+| Infra   | Docker Compose, GitHub Pages                                      |
 
 The domain layer is deliberately boring: a pure, deterministic rules engine
 that can be tested without a server, a clock, or a database. `GameKit.Server`
@@ -93,7 +93,8 @@ shell are shared; the game supplies only its rules and views.
   DTOs and the game's hub method.
 - `TugOfWar.Api` is the composition root that picks the one deployed game.
 
-See [`docs/adding-a-game.md`](docs/adding-a-game.md) to build another game.
+See [`gamekit/docs/adding-a-game.md`](gamekit/docs/adding-a-game.md) to build
+another game.
 
 ## Project layout
 
@@ -111,9 +112,6 @@ web/
   scripts/                Smoke test and UI screenshot helpers
 shared/
   rules-matrix.json       The full card-vs-card truth table
-deploy/                   Caddy, systemd unit, deploy script
-scripts/                  itch.io packaging
-docs/                     Framework and adding-a-game guides
 ```
 
 ## Run it locally
@@ -156,28 +154,25 @@ cd web && npm run smoke         # end-to-end test (server: Guard__TurnSeconds=2 
 
 ## Deploy
 
-The server ships as a container and expects Caddy in front for TLS:
+The server ships as a container:
 
 ```bash
 cd server
 docker compose up --build -d
 ```
 
-Point `deploy/Caddyfile` at your domain (`TUG_OF_WAR_DOMAIN`), reload Caddy, and
-the WebSocket upgrade and SignalR negotiate calls are proxied to Kestrel on
-loopback. `deploy/tug-of-war-api.service` runs the published server under
-systemd when you are not using Compose. The client can be published to GitHub
-Pages via the included workflow, or packed for itch.io:
+Compose binds the API to `127.0.0.1:5000` and stores SQLite in the
+`tug-of-war-data` volume (`/data/tug-of-war.db` inside the container). The
+volume survives container recreation and rebuilds; back it up or remove it
+explicitly when resetting a deployment.
+
+The client can be published to GitHub Pages via the included workflow. Build it
+with `VITE_HUB_URL` pointing at the deployed hub:
 
 ```bash
-VITE_HUB_URL=https://your-host.example/hub ./scripts/package-itch.sh
+cd web
+VITE_HUB_URL=https://your-host.example/hub npm run build
 ```
-
-> **Upgrading an existing deployment?** The service, database, and environment
-> names now match the game. Rename `duo-api.service` to
-> `tug-of-war-api.service`, move `data/duo.db` to `data/tug-of-war.db`, and
-> update `DUO_DOMAIN` / `ConnectionStrings__Duo` to `TUG_OF_WAR_DOMAIN` /
-> `ConnectionStrings__TugOfWar` before restarting.
 
 ## Topics
 

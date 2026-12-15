@@ -1,8 +1,0 @@
-# Build context is the repo root (see server/docker-compose.yml).
-.git
-**/.git
-**/node_modules
-**/bin
-**/obj
-**/dist
-artifacts/
